@@ -1,8 +1,9 @@
-import { FileText, Pencil, Plus, Trash2 } from "lucide-react";
+import { FileCheck2, FileText, Pencil, Plus, Trash2 } from "lucide-react";
 import { useEffect, useState, type FormEvent } from "react";
 import EmptyState from "../components/EmptyState";
 import Field from "../components/Field";
 import Modal from "../components/Modal";
+import NadaConstaModal from "../components/NadaConstaModal";
 import StatusBadge from "../components/StatusBadge";
 import { useConfirm } from "../context/ConfirmContext";
 import { useToast } from "../context/ToastContext";
@@ -59,6 +60,7 @@ export default function Contracts() {
   const [form, setForm] = useState(emptyForm);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [nadaConstaContract, setNadaConstaContract] = useState<Contract | null>(null);
   const confirm = useConfirm();
   const toast = useToast();
 
@@ -239,6 +241,14 @@ export default function Contracts() {
                     <td className="px-5 py-3">
                       <div className="flex justify-end gap-1">
                         <button
+                          onClick={() => setNadaConstaContract(c)}
+                          className="p-1.5 text-ink-muted hover:text-status-good hover:bg-status-good/10 rounded-lg transition"
+                          aria-label="Emitir nada consta"
+                          title="Emitir nada consta"
+                        >
+                          <FileCheck2 size={15} />
+                        </button>
+                        <button
                           onClick={() => openEdit(c)}
                           className="p-1.5 text-ink-muted hover:text-primary-600 hover:bg-primary-50 rounded-lg transition"
                           aria-label="Editar contrato"
@@ -402,6 +412,14 @@ export default function Contracts() {
             </div>
           </form>
         </Modal>
+      )}
+
+      {nadaConstaContract && (
+        <NadaConstaModal
+          contract={nadaConstaContract}
+          tenant={tenants.find((t) => String(t.id) === String(nadaConstaContract.tenant_id))}
+          onClose={() => setNadaConstaContract(null)}
+        />
       )}
     </div>
   );

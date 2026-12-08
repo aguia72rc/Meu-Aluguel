@@ -39,21 +39,23 @@ const RODAPE: Record<PaymentType, string> = {
 };
 
 // Mesma paleta da interface (tailwind.config.js), para o PDF ficar
-// visualmente consistente com o resto do sistema.
-type RGB = [number, number, number];
-const PRIMARY: RGB = [28, 92, 171];
-const INK: RGB = [11, 11, 11];
-const INK_SECONDARY: RGB = [82, 81, 78];
-const INK_MUTED: RGB = [137, 135, 129];
-const SURFACE_PAGE: RGB = [249, 249, 247];
-const BORDER: RGB = [225, 224, 217];
-const WHITE: RGB = [255, 255, 255];
-const SIGNATURE_INK: RGB = [30, 41, 82];
+// visualmente consistente com o resto do sistema. Exportados porque
+// outros PDFs do sistema (ex.: nadaConstaPdf.ts) reaproveitam o mesmo
+// estilo de caixas de informação e assinatura.
+export type RGB = [number, number, number];
+export const PRIMARY: RGB = [28, 92, 171];
+export const INK: RGB = [11, 11, 11];
+export const INK_SECONDARY: RGB = [82, 81, 78];
+export const INK_MUTED: RGB = [137, 135, 129];
+export const SURFACE_PAGE: RGB = [249, 249, 247];
+export const BORDER: RGB = [225, 224, 217];
+export const WHITE: RGB = [255, 255, 255];
+export const SIGNATURE_INK: RGB = [30, 41, 82];
 
-const PAGE_WIDTH = 595.28;
-const PAGE_HEIGHT = 841.89;
-const MARGIN_X = 48;
-const CONTENT_WIDTH = PAGE_WIDTH - MARGIN_X * 2;
+export const PAGE_WIDTH = 595.28;
+export const PAGE_HEIGHT = 841.89;
+export const MARGIN_X = 48;
+export const CONTENT_WIDTH = PAGE_WIDTH - MARGIN_X * 2;
 
 export function generateReceiptPdfBlob(data: ReceiptData): Blob {
   const doc = new jsPDF({ unit: "pt", format: "a4" });
@@ -235,7 +237,7 @@ function drawFooter(doc: jsPDF, data: ReceiptData, startY: number) {
 // cursiva) desenhada logo acima da linha de assinatura — uma única
 // linha contínua (sem levantar a "caneta"), com um "R" no início como
 // referência ao nome do locador, seguido de floreio.
-function drawSignatureScribble(doc: jsPDF, centerX: number, baseY: number) {
+export function drawSignatureScribble(doc: jsPDF, centerX: number, baseY: number) {
   doc.setDrawColor(...SIGNATURE_INK);
   doc.setLineWidth(1.4);
   doc.setLineCap("round");
@@ -272,21 +274,21 @@ function drawSignatureScribble(doc: jsPDF, centerX: number, baseY: number) {
   doc.lines(strokeTail, loopEndX, loopEndY, [1, 1], "S", false);
 }
 
-function drawBox(doc: jsPDF, x: number, y: number, w: number, h: number) {
+export function drawBox(doc: jsPDF, x: number, y: number, w: number, h: number) {
   doc.setFillColor(...SURFACE_PAGE);
   doc.setDrawColor(...BORDER);
   doc.setLineWidth(0.75);
   doc.roundedRect(x, y, w, h, 6, 6, "FD");
 }
 
-function drawLabel(doc: jsPDF, text: string, x: number, y: number) {
+export function drawLabel(doc: jsPDF, text: string, x: number, y: number) {
   doc.setFont("helvetica", "bold");
   doc.setFontSize(8.5);
   doc.setTextColor(...PRIMARY);
   doc.text(text.toUpperCase(), x, y);
 }
 
-function drawValue(
+export function drawValue(
   doc: jsPDF,
   text: string,
   x: number,
